@@ -118,7 +118,7 @@ bioflux/
 ### Prerequisites
 
 - Python 3.11+
-- Rust 1.79+ (`rustup`)
+- Rust 1.85+ (`rustup`)
 - Node.js 20+
 - `glpk` or `coinor-cbc` solver: `brew install glpk` / `apt install glpk-utils coinor-cbc`
 
