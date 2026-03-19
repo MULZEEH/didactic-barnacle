@@ -1,0 +1,9 @@
+# Ignore Node Shit
+bioflux/frontend/node_modules/*
+bioflux/frontend/package-lock.json
+# Ignore the static built buy npm
+bioflux/rust-gateway/static/*
+
+# ignore other useless shit
+bioflux/logs
+bioflux/test
