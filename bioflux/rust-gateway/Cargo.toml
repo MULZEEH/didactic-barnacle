@@ -1,0 +1,30 @@
+[package]
+name    = "bioflux-gateway"
+version = "0.1.0"
+edition = "2021"
+
+# The gateway is a thin reverse proxy + static file server sitting between
+# the TypeScript frontend and the Python FBA backend. Using Rust here gives
+# us zero-cost HTTP routing, efficient WebSocket proxying, and a single
+# compiled binary for deployment.
+
+[dependencies]
+axum              = { version = "0.7",  features = ["ws"] }
+tokio             = { version = "1",    features = ["full"] }
+tower             = "0.4"
+tower-http        = { version = "0.5",  features = ["cors", "fs", "trace"] }
+hyper             = { version = "1",    features = ["full"] }
+hyper-util        = { version = "0.1",  features = ["full"] }
+reqwest           = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+serde             = { version = "1",    features = ["derive"] }
+serde_json        = "1"
+tracing           = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tokio-tungstenite = { version = "0.23", features = ["rustls-tls-native-roots"] }
+futures-util      = "0.3"
+anyhow            = "1"
+clap              = { version = "4",    features = ["derive"] }
+
+[dev-dependencies]
+axum-test = "19"
+tokio-test = "0.4"

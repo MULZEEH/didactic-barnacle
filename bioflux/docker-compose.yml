@@ -1,0 +1,39 @@
+# BioFlux full-stack compose
+# ─────────────────────────────────────────────────────────────────
+# Services:
+#   fba-backend  — Python FastAPI + COBRApy FBA engine (port 8000)
+#   rust-gateway — Axum reverse proxy + static file server (port 3000)
+#
+# In development: use `npm run dev` in frontend/ for HMR instead.
+# In production:  `npm run build` first → Rust gateway serves dist/.
+# ─────────────────────────────────────────────────────────────────
+
+services:
+
+  fba-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/state"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  rust-gateway:
+    build:
+      context: ./rust-gateway
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - RUST_LOG=bioflux_gateway=debug,tower_http=info
+    depends_on:
+      fba-backend:
+        condition: service_healthy
+    restart: unless-stopped
