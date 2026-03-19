@@ -7,3 +7,6 @@ bioflux/rust-gateway/static/*
 # ignore other useless shit
 bioflux/logs
 bioflux/test
+
+bioflux/backend/__pycache__/*
+bioflux/backend/.pytest_cache/*
